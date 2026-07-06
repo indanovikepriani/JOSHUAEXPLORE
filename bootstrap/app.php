@@ -11,10 +11,16 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-        
-        // TAMBAHKAN BARIS INI DI SINI
+        // 1. Mempercayai Proxy dari Server Railway
         $middleware->trustProxies(at: '*');
         
+        // 2. JURUS PAMUNGKAS: Memaksa HTTPS langsung di sini (Tanpa AppServiceProvider)
+        $middleware->append(function (\Illuminate\Http\Request $request, $next) {
+            if (config('app.env') === 'production') {
+                \Illuminate\Support\Facades\URL::forceScheme('https');
+            }
+            return $next($request);
+        });
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //
