@@ -1,9 +1,13 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\URL;
 use App\Http\Controllers\DestinationController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ReviewController;
+
+
+URL::forceScheme('https');
 
 // Rute Halaman Utama & Halaman Statis
 Route::get('/', [DestinationController::class, 'index'])->name('home');
