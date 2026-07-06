@@ -1,0 +1,28 @@
+<?php
+
+namespace App\Providers;
+
+use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Facades\Gate; // <-- 1. Wajib tambahkan baris ini di atas
+
+class AppServiceProvider extends ServiceProvider
+{
+    /**
+     * Register any application services.
+     */
+    public function register(): void
+    {
+        //
+    }
+
+    /**
+     * Bootstrap any application services.
+     */
+    public function boot(): void
+    {
+        // 2. TAMBAHKAN KODE INI UNTUK MENDEFINISIKAN SIAPA ITU ADMIN
+        Gate::define('admin-access', function ($user) {
+            return $user->role === 'admin';
+        });
+    }
+}
